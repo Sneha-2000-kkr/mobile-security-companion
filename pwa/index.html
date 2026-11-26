@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aegis — Personal Security Console</title>
+  <meta name="description" content="Link and QR protection, password vault checks, device posture and security alerts.">
+  <meta name="theme-color" content="#070b14">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aegis">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <!-- Icon sprite (inline so it works offline and under a strict CSP) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"/></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-shield-alert" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8.2-8 9-4.8-.8-8-4.5-8-9V6z"/><path d="M12 8.5v4.5M12 16v.5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M20 17v3"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+      <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5v.01M7 16.5v.01"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 3 0 5-1 8M9 20c1-2 1.5-4 1.5-7a1.5 1.5 0 0 1 3 0c0 2.5-.3 4.5-1 6.5M12 4v.01M3.5 14c.5-1.5 1-3 1-4"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="shell">
+    <div class="stage">
+      <div id="offline-banner" class="banner warn" role="status" hidden>
+        <svg class="ic"><use href="#i-wifi"/></svg> You're offline. Cached data is shown; scans and leak checks need a connection.
+      </div>
+      <div id="update-banner" class="banner info" role="status" hidden>
+        A new version is ready. <button id="reload-btn" class="link-btn" type="button">Reload now</button>
+      </div>
+
+      <header class="appbar">
+        <div class="appbar-title">
+          <span class="brand-mark"><svg class="ic"><use href="#i-shield-check"/></svg></span>
+          <div>
+            <h1 id="screen-title">Overview</h1>
+            <p id="screen-sub" class="appbar-sub">Aegis personal security console</p>
+          </div>
+        </div>
+        <div class="appbar-actions">
+          <span id="conn-chip" class="chip t-mute" role="status"><span class="dot"></span><span id="conn-label">Checking…</span></span>
+          <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings"><svg class="ic"><use href="#i-sliders"/></svg></button>
+        </div>
+      </header>
+
+      <main>
+        <!-- ═════════ HOME ═════════ -->
+        <section id="tab-home" class="screen" aria-labelledby="screen-title">
+          <div id="home-body"></div>
+        </section>
+
+        <!-- ═════════ SCAN ═════════ -->
+        <section id="tab-scan" class="screen" aria-label="Link and QR protection" hidden>
+          <div class="card input-card">
+            <label for="scan-input" class="card-title"><svg class="ic"><use href="#i-link"/></svg> Check a link or message</label>
+            <textarea id="scan-input" rows="4" placeholder="Paste a link, or the whole SMS / WhatsApp message…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+            <div class="btn-row">
+              <button id="scan-btn" class="btn primary" type="button"><svg class="ic"><use href="#i-shield-check"/></svg> Scan now</button>
+              <button id="paste-btn" class="btn" type="button"><svg class="ic"><use href="#i-clipboard"/></svg> Paste</button>
+              <button id="qr-btn" class="btn" type="button"><svg class="ic"><use href="#i-qr"/></svg> Scan QR</button>
+              <button id="scan-clear" class="btn ghost" type="button">Clear</button>
+            </div>
+            <p class="hint"><svg class="ic sm"><use href="#i-lock"/></svg> Links are analysed on your server and are never opened from this phone.</p>
+
+            <div id="qr-box" class="qr-box" hidden>
+              <video id="qr-video" playsinline muted></video>
+              <p id="qr-msg" class="hint" role="status"></p>
+              <div class="btn-row">
+                <button id="qr-stop" class="btn" type="button">Stop camera</button>
+                <label class="btn" for="qr-file"><svg class="ic"><use href="#i-camera"/></svg> From photo</label>
+                <input id="qr-file" type="file" accept="image/*" capture="environment" class="sr-only">
+              </div>
+            </div>
+            <div id="qr-unsupported" class="callout info" hidden>
+              <svg class="ic"><use href="#i-info"/></svg>
+              <div>This browser can't read QR codes in-page. Use your phone's camera app to read the code, <strong>copy the link without opening it</strong>, then paste it here.</div>
+            </div>
+          </div>
+
+          <div id="scan-result" aria-live="polite"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><svg class="ic"><use href="#i-clock"/></svg> Recent checks</h2>
+              <button id="history-clear" class="link-btn" type="button">Clear</button>
+            </div>
+            <ul id="history-list" class="rows"></ul>
+            <p class="hint">Saved on this device only: the verdict and a defanged domain, never the message text.</p>
+          </div>
+        </section>
+
+        <!-- ═════════ VAULT ═════════ -->
+        <section id="tab-password" class="screen" aria-label="Password vault" hidden>
+          <div class="card input-card">
+            <label for="pw-input" class="card-title"><svg class="ic"><use href="#i-key"/></svg> Test a password</label>
+            <div class="input-wrap">
+              <input id="pw-input" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" aria-describedby="pw-hint" placeholder="Type or paste a password">
+              <button id="pw-toggle" class="icon-btn" type="button" aria-label="Show password" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg></button>
+            </div>
+            <p id="pw-hint" class="hint"><svg class="ic sm"><use href="#i-lock"/></svg><span>Analysed on this phone. Tip: test a <em>similar</em> password, not one you use today.</span></p>
+          </div>
+
+          <div class="card" id="pw-strength-card" hidden>
+            <div class="card-head"><h2 class="card-title"><svg class="ic"><use href="#i-activity"/></svg> Strength</h2><span id="pw-label" class="chip t-mute"></span></div>
+            <div id="pw-segs" class="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <dl id="pw-stats" class="stat-pair" aria-live="polite"></dl>
+            <ul id="pw-criteria" class="criteria"></ul>
+            <ul id="pw-notes" class="notes"></ul>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><svg class="ic"><use href="#i-shield-alert"/></svg> Breach exposure</h2></div>
+            <p class="muted">Checks the password against known data breaches using <strong>k-anonymity</strong>: only the first 5 characters of its SHA-1 fingerprint are sent.</p>
+            <div id="pw-privacy" class="privacy-diagram" aria-hidden="true">
+              <span class="pill-sent">sent<b>•••••</b></span><span class="pill-kept">stays on phone<b>•••••••••••••••••••••••••••••••••••</b></span>
+            </div>
+            <button id="pw-check" class="btn primary block" type="button" disabled><svg class="ic"><use href="#i-shield-check"/></svg> Check breach exposure</button>
+            <div id="pw-leak" class="result-line" aria-live="polite" role="status"></div>
+          </div>
+        </section>
+
+        <!-- ═════════ HEALTH ═════════ -->
+        <section id="tab-health" class="screen" aria-label="Device and network health" hidden>
+          <div class="card posture-card">
+            <div id="hy-ring"></div>
+            <div class="posture-text">
+              <h2 id="hy-rating" class="posture-rating"></h2>
+              <p id="hy-summary" class="muted"></p>
+              <div id="hy-groups-progress" class="group-progress"></div>
+            </div>
+          </div>
+          <div id="hy-list"></div>
+
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><svg class="ic"><use href="#i-globe"/></svg> Network check</h2></div>
+            <p class="muted">Shows the public address your server and Cloudflare see. Turn your VPN on and run it again — the address and country should change.</p>
+            <button id="ip-btn" class="btn primary block" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Run network check</button>
+            <dl id="ip-out" class="kv" aria-live="polite"></dl>
+            <div class="callout info">
+              <svg class="ic"><use href="#i-info"/></svg>
+              <div>A real DNS-leak test needs a special DNS server that observes which resolver you use, so Aegis can't do it alone. Use a dedicated tester while connected:
+                <div class="btn-row">
+                  <a class="btn" href="https://dnsleaktest.com" target="_blank" rel="noopener noreferrer">dnsleaktest.com</a>
+                  <a class="btn" href="https://browserleaks.com/dns" target="_blank" rel="noopener noreferrer">browserleaks</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ ALERTS ═════════ -->
+        <section id="tab-alerts" class="screen" aria-label="Security alerts" hidden>
+          <div id="al-summary" class="tiles"></div>
+          <div class="toolbar">
+            <div id="al-filters" class="filters" role="group" aria-label="Filter alerts"></div>
+            <button id="al-refresh" class="btn" type="button"><svg class="ic"><use href="#i-refresh"/></svg> Refresh</button>
+          </div>
+          <p id="al-status" class="hint" role="status"></p>
+          <ul id="al-list" class="timeline"></ul>
+        </section>
+      </main>
+    </div>
+
+    <nav class="nav" aria-label="Main">
+      <div class="nav-brand"><span class="brand-mark"><svg class="ic"><use href="#i-shield-check"/></svg></span><div><b>Aegis</b><small>Security console</small></div></div>
+      <button type="button" data-tab="home" aria-current="page"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+      <button type="button" data-tab="scan"><svg class="ic"><use href="#i-link"/></svg><span>Scan</span></button>
+      <button type="button" data-tab="password"><svg class="ic"><use href="#i-key"/></svg><span>Vault</span></button>
+      <button type="button" data-tab="health"><svg class="ic"><use href="#i-activity"/></svg><span>Health</span></button>
+      <button type="button" data-tab="alerts"><svg class="ic"><use href="#i-bell"/></svg><span>Alerts</span><b id="al-badge" class="badge" hidden>0</b></button>
+    </nav>
+  </div>
+
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Settings</h2>
+      <label for="set-token" class="field-label">API token</label>
+      <input id="set-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Same value as API_TOKEN on the server">
+      <p class="hint">Stored only on this device. Needed to talk to your server.</p>
+      <h3>Privacy on this device</h3>
+      <p class="hint">Aegis keeps your checklist ticks, recent-check history and last alert list on this phone. Passwords are never stored.</p>
+      <button id="clear-data" class="btn danger block" value="clear"><svg class="ic"><use href="#i-trash"/></svg> Clear on-device data</button>
+      <div class="btn-row">
+        <button id="set-save" class="btn primary" value="save">Save</button>
+        <button class="btn ghost" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

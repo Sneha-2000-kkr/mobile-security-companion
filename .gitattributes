@@ -1,0 +1,6 @@
+* text=auto
+*.ps1 text eol=crlf
+*.sh text eol=lf
+*.service text eol=lf
+*.pdf binary
+*.png binary

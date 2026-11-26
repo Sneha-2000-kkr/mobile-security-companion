@@ -1,0 +1,62 @@
+{
+  "id": "/",
+  "name": "Aegis \u2014 Personal Security Console",
+  "short_name": "Aegis",
+  "description": "Link and QR protection, password vault checks, device posture and security alerts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "categories": [
+    "security",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan a link",
+      "short_name": "Scan",
+      "url": "/?tab=scan"
+    },
+    {
+      "name": "Password vault",
+      "short_name": "Vault",
+      "url": "/?tab=password"
+    },
+    {
+      "name": "Alerts",
+      "short_name": "Alerts",
+      "url": "/?tab=alerts"
+    }
+  ],
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
